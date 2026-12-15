@@ -10,11 +10,11 @@
   <link rel="manifest" href="/site.webmanifest?v=20261107-color">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Founding Schools, Orchen | The Spring 2027 Founding Cohort</title>
-  <meta name="description" content="Limited founding school spots for spring 2027: direct founder support, January training with remote onboarding available, and 30% off locked for three paid years after your pilot.">
+  <meta name="description" content="Try Orchen free in one class for about six weeks in spring 2027. Remote training is available. Continue for 30% off your first three paid years.">
   <link rel="canonical" href="https://orchen.ai/founding-schools/">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Founding Schools, Orchen">
-  <meta property="og:description" content="Limited founding school spots. Direct founder access, January training with remote onboarding available, and 30% off locked for three paid years after the pilot.">
+  <meta property="og:description" content="Try Orchen free in one class for about six weeks in spring 2027. Remote training is available. Continue for 30% off your first three paid years.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://orchen.ai/founding-schools/">
   <meta property="og:image" content="https://orchen.ai/assets/social/founding-schools.png">
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="Orchen">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Founding Schools, Orchen">
-  <meta name="twitter:description" content="Limited founding school spots. Direct founder access, January training with remote onboarding available, and 30% off locked for three paid years after the pilot.">
+  <meta name="twitter:description" content="Try Orchen free in one class for about six weeks in spring 2027. Remote training is available. Continue for 30% off your first three paid years.">
   <meta name="twitter:image" content="https://orchen.ai/assets/social/founding-schools.png">
   <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">
@@ -88,7 +88,7 @@
       <div class="container">
         <span class="eyebrow">Founding Schools &middot; Spring 2027</span>
         <h1 class="hero-h1">3 spots remaining for Spring 2027.</h1>
-        <p class="hero-sub">Founding school spots are limited so I can personally set up and support each school. Founding schools shape what we build next. Later schools inherit it.</p>
+        <p class="hero-sub">Try Orchen free with one class for about six weeks. We’ll choose a lesson together and agree on how to tell whether students can use what they learned on their own.</p>
         <p class="cohort-benefit">Continue after the pilot and secure <strong>30% off your school license, with your founding rate locked in for 3 paid years.</strong></p>
         <div class="cohort-hero-actions"><a href="#apply" class="btn-cta">Apply for a founding spot <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></a></div>
         <p class="hero-note">Training is planned for January 2027, with remote onboarding available. Every founding school works directly with me.</p>
@@ -161,7 +161,7 @@
           <div class="feature-cell" style="grid-column: 1 / -1;">
             <span class="tag-pill is-cau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>We ask</span>
             <h3 class="feature-cell__head">An evaluation guided by your school</h3>
-            <p class="feature-cell__body">Define success with your team before the pilot begins, then review the results together. Your school reviews its student data terms before student access. An independent security review is scheduled ahead of full rollout and before any paid agreement, with founding schools receiving the results first.</p>
+            <p class="feature-cell__body">Define success with your team before the pilot begins, then review the results together. Your school reviews its student data terms before student access. We plan an independent security review before full rollout and before any paid agreement. Founding schools receive the results first.</p>
           </div>
         </div>
       </div>
@@ -357,9 +357,9 @@
         <div class="section-inner">
           <span class="eyebrow">Spring 2027 &middot; 3 spots remaining</span>
           <h2 class="sec-h2">Help shape Orchen at your school.</h2>
-          <p class="sec-body" style="margin-bottom: 2.5rem;">Founding school spots for spring 2027 are limited. Remote onboarding is available. Tell us about your school and explore a pilot directly with Emil. Schools that stay receive 30% off their license, with the founding rate locked in for the first three paid years.</p>
-          <form class="std-form" id="founding-form">
-            <p class="form-hidden" aria-hidden="true"><label>Skip: <input name="bot-field" tabindex="-1"></label></p>
+          <p class="sec-body" style="margin-bottom: 2.5rem;">Tell Emil which class you have in mind. You can arrange remote onboarding around your school calendar. There is no obligation to buy.</p>
+          <form class="std-form" id="founding-form" method="post" action="https://formspree.io/f/xeepplga">
+            <p class="form-hidden" aria-hidden="true"><label>Skip: <input name="_gotcha" autocomplete="off" tabindex="-1"></label></p>
             <input type="hidden" name="form-type" value="spring-2027-founding-schools-application">
             <div class="form-row">
               <div class="form-group">
@@ -391,7 +391,7 @@
             </div>
             <button type="submit" class="btn-cta">Apply for a founding spot <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></button>
           </form>
-          <p class="cta-alt" style="margin-top: 1.5rem;">Prefer to talk first? <a href="/#contact">Book a walkthrough</a> or write to <a href="mailto:emil@orchen.ai">emil@orchen.ai</a>.</p>
+          <p class="cta-alt" style="margin-top: 1.5rem;">Prefer to talk first? <a href="/#contact">Request a walkthrough</a> or write to <a href="mailto:emil@orchen.ai">emil@orchen.ai</a>.</p>
         </div>
       </div>
     </section>
@@ -429,7 +429,8 @@
     var form = document.getElementById('founding-form');
     var toast = document.createElement('div');
     toast.className = 'toast';
-    toast.textContent = 'Application received, we\'ll reply within two business days.';
+    toast.setAttribute('role', 'status');
+    toast.textContent = 'Application received. Emil will follow up by email.';
     document.body.appendChild(toast);
 
     if (form) {
@@ -440,7 +441,7 @@
         btn.textContent = 'Sending…';
         btn.disabled = true;
         try {
-          var res = await fetch('https://formspree.io/f/xeepplga', {
+          var res = await fetch(form.action, {
             method: 'POST',
             headers: { 'Accept': 'application/json' },
             body: new FormData(form)
@@ -450,10 +451,10 @@
             toast.classList.add('visible');
             setTimeout(function () { toast.classList.remove('visible'); }, 4500);
           } else {
-            btn.textContent = 'Something went wrong, try again';
+            btn.textContent = 'Could not send. Try again or email Emil.';
           }
         } catch (err) {
-          btn.textContent = 'Something went wrong, try again';
+          btn.textContent = 'Could not send. Try again or email Emil.';
         } finally {
           btn.disabled = false;
           if (btn.textContent === 'Sending…') btn.innerHTML = originalButtonLabel;

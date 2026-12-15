@@ -67,7 +67,7 @@
       {
         "@type": "Question",
         "name": "What happens to student data in Khanmigo vs Orchen?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Khanmigo's data governance is covered by Khan Academy's privacy policy and FERPA commitments. Specific district-level retention windows and deletion rights are in Khan Academy's Data Processing Agreement, request it before procurement. Orchen deletes source conversation transcripts within 7 days; derived advisor narratives are retained separately." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Khanmigo's data governance is covered by Khan Academy's privacy policy and FERPA commitments. Specific district-level retention windows and deletion rights are in Khan Academy's Data Processing Agreement, request it before procurement. Orchen deletes transcripts within seven days by default. School contracts may allow longer retention. Weekly advisor narratives follow the school's retention policy." }
       },
       {
         "@type": "Question",
@@ -178,7 +178,7 @@
               </tr>
               <tr>
                 <th scope="row" class="td-feature">Data retention</th>
-                <td class="td-orchen">Source conversations deleted within 7 days; derived insight retained separately</td>
+                <td class="td-orchen">Transcripts deleted within 7 days by default. Derived insights follow school policy.</td>
                 <td>Governed by Khan Academy's privacy policy and FERPA compliance commitments. Khanmigo conversations are stored to support the tutoring experience. District-level retention windows and deletion rights are set in Khan Academy's Data Processing Agreement, available on request.</td>
               </tr>
               <tr>
@@ -302,8 +302,8 @@
           <li class="strength-item">
             <span class="si-dot"><svg class="ui-icon ui-icon--diamond" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#diamond"></use></svg></span>
             <div class="si-body">
-              <strong>Source conversation deletion within 7 days</strong>
-              <p>Orchen's architecture deletes raw transcript data within 7 days of generation, a deliberate design choice, not just a policy. For schools where data minimization is a board or legal priority, this is a concrete commitment rather than a policy statement.</p>
+              <strong>Transcript retention settings</strong>
+              <p>By default, Orchen deletes transcripts within seven days after a conversation ends. Schools can set a longer period if their contract allows it. Crisis flags are exempt from this deletion window.</p>
             </div>
           </li>
           <li class="strength-item">
@@ -392,7 +392,7 @@
             <summary class="faq-q">What happens to student data in Khanmigo vs Orchen? <span class="faq-chevron"><svg class="ui-icon ui-icon--chevron-down" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#chevron-down"></use></svg></span></summary>
             <div class="faq-a">
               <p>Khanmigo's data governance is covered by Khan Academy's privacy policy and FERPA commitments. Conversations are retained to support the tutoring experience. District-level retention windows and deletion rights are set in Khan Academy's Data Processing Agreement, request it before procurement.</p>
-              <p>Orchen deletes source conversation transcripts within 7 days of generation. The derived weekly advisor narratives are retained separately and accessible to school advisors. This is an architectural decision, not just a policy.</p>
+              <p>Orchen deletes transcripts within seven days by default. School contracts may allow longer retention. Weekly advisor narratives follow the school's retention policy.</p>
             </div>
           </details>
 

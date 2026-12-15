@@ -1982,6 +1982,7 @@ h4 {
 .form-group label { font-family: var(--font-body); font-size: 0.8125rem; color: rgba(255,255,255,0.45); }
 .form-group label em { color: rgba(255,255,255,0.25); }
 .form-group input,
+.form-group select,
 .form-group textarea {
   font-family: var(--font-body);
   font-size: 1rem;
@@ -1998,6 +1999,17 @@ h4 {
 }
 .form-group input::placeholder,
 .form-group textarea::placeholder { color: rgba(255,255,255,0.22); }
+body.home-page .form-group select {
+  appearance: auto;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #d0dbdb;
+  border-radius: 0;
+  min-height: 52px;
+  font-size: 1.06rem;
+}
+body.home-page .form-group select:focus { outline: 2px solid #68d9ca; outline-offset: 2px; }
+.form-group select:focus,
 .form-group input:focus,
 .form-group textarea:focus {
   border-color: rgba(255,255,255,0.38);
@@ -2236,8 +2248,7 @@ h4 {
   }
   .wall-col { display: contents; }
 
-  /* 6 cards flow into grid order: MIT(1) YouTube(2) CNN(3) WashPost(4) NPR(5) Brookings(6)
-     We want 4 visible: MIT top-left, YouTube top-right, CNN bottom-left, WashPost bottom-right */
+  /* Base grid before the responsive overrides in refine.css. */
   .hero-bg-card { display: block; flex: none; }
   .hero-bg-card:nth-child(n+5) { display: none; }
 
@@ -2382,7 +2393,7 @@ h4 {
       "name": "Which schools are joining Orchen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "School leaders in the Archdiocese of New York are evaluating Orchen this fall. We’re in the process of signing schools for our spring 2027 pilot. Spots are limited so Emil can personally set up and support each founding school. Your school could help shape the cohort. We’re intentionally small this year. Every founding school works directly with Emil, the founder, from configuration and training through the pilot. Explore the founding school opportunity."
+        "text": "We’re recruiting our first group of founding schools for spring 2027. The pilot starts with one class for about six weeks. Your teachers help decide what to test and which signs of independent learning to look for. Emil, Orchen’s founder, works directly with each school on setup, training and support. Explore the founding school opportunity."
       }
     },
     {
@@ -2390,7 +2401,7 @@ h4 {
       "name": "How does our school get started?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Work directly with Emil on setup and training. Orchen runs in the browser on the devices your school already has. Founding schools work directly with Emil for configuration, training, and support. That access is reserved for the founding cohort, and your teachers help shape what we build next. Training is planned for January 2027, with remote onboarding available. Orchen works on iPads, Chromebooks, MacBooks, and other school-managed devices. The optional network-enforcement device layer can be added later."
+        "text": "Work directly with Emil on setup and training. Orchen runs in the browser on the devices your school already has. Founding schools work directly with Emil for configuration, training, and support. That access is reserved for the founding cohort, and your teachers help shape what we build next. Training is planned for January 2027, with remote onboarding available. Orchen works on iPads, Chromebooks, MacBooks, and other school-managed devices. Emil can review optional network controls with your technology team."
       }
     },
     {
@@ -2462,7 +2473,7 @@ h4 {
       "name": "Has Orchen had an independent security review?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It’s scheduled before any paid agreement, and founding schools receive the results first. Until then, Emil walks your technical team through the live system. Orchen runs on Supabase, whose infrastructure is SOC 2 Type 2 audited. Bring your reviewer to explore our security practices and security review schedule."
+        "text": "We plan to complete an independent security review before any paid agreement and share the results with founding schools first. Until then, Emil can walk your technical team through the live system. Orchen runs on Supabase, whose infrastructure is SOC 2 Type 2 audited. Bring your reviewer to explore our security practices and security review plans."
       }
     }
   ]
@@ -2481,6 +2492,44 @@ h4 {
   <script type="module" src="/assets/brand-motion.js?v=20261107-color"></script>
   <link rel="stylesheet" href="/assets/backgrounds.css?v=20261107-weave">
   <link rel="stylesheet" href="/assets/feature-updates.css?v=20261120">
+  <style>
+    /* Keep the research wall clear of the main heading at every height. */
+    body.home-page #news-wall {
+      --wall-height: clamp(210px, 31svh, 420px);
+      padding-top: calc(var(--nav-h) + var(--wall-height) + 1rem);
+    }
+    #news-wall .hero-bg {
+      inset: var(--nav-h) 0 auto;
+      width: 100%;
+      height: var(--wall-height);
+      padding: 10px clamp(12px, 3.6vw, 64px) 0;
+      mask-image: linear-gradient(#000 60%, transparent);
+      animation: none;
+      opacity: 1;
+    }
+    #news-wall .wall-col { display: flex; min-width: 0; animation: none; }
+    #news-wall .hero-bg-card { flex: 1; background: #183b45; }
+    #news-wall .hero-bg-card .card-content { padding: clamp(14px, 1.5vw, 26px); }
+    #news-wall .card-top-gradient { background: linear-gradient(#102f3bf7, #123542b5 60%, transparent); }
+    #news-wall .card-subtext { color: #eff8f9; }
+    #news-wall .card-source { color: #a3eee7; }
+    #news-wall .card-date { color: #fff; }
+    #news-wall .hero-bg-card:last-child { display: none; }
+    @media (min-width: 1100px) and (min-height: 1200px) {
+      #news-wall .hero-bg-card:last-child { display: block; }
+      #news-wall .hero-bg-card:last-child .card-subtext { display: none; }
+    }
+    @media (max-width: 1099px), (max-height: 790px) {
+      #news-wall .card-subtext { display: none; }
+    }
+    @media (max-width: 820px) {
+      body.home-page #news-wall { --wall-height: clamp(160px, 20svh, 205px); }
+      #news-wall .wall-col:nth-child(2), #news-wall .card-date { display: none; }
+      #news-wall .hero-bg-card .card-content { padding: 12px; }
+      #news-wall .card-source { font-size: 0.69rem; line-height: 1.35; }
+      #news-wall .card-headline { font-size: 0.86rem; line-height: 1.3; margin-top: 6px; }
+    }
+  </style>
 </head>
 <body class="site-warm-refresh home-page">
 
@@ -2522,76 +2571,74 @@ h4 {
 
         <!-- Column 1 -->
         <div class="wall-col">
-          <div class="hero-bg-card" style="flex:1.5;">
+          <div class="hero-bg-card">
             <picture>
               <source media="(max-width: 820px)" type="image/webp" srcset="assets/hero-mit-mobile-640.webp 640w, assets/hero-mit-mobile-960.webp 960w" sizes="(max-width: 560px) 55vw, 50vw">
-              <img src="assets/mit-brain-scan.webp" alt="MIT news article on a brain-scan study of AI use during writing tasks" loading="eager" fetchpriority="high" decoding="async">
+              <img src="assets/mit-brain-scan.webp" alt="" loading="eager" fetchpriority="high" decoding="async">
             </picture>
             <div class="card-top-gradient"></div>
             <div class="card-content">
-              <span class="card-source">MIT &middot; Fluid Interfaces</span>
-              <span class="card-date">June 24, 2025</span>
-              <span class="card-headline">Media Lab Brain Study on ChatGPT Sparks Global Media Coverage</span>
-              <span class="card-subtext">Students using ChatGPT showed measurably lower neural connectivity - the first physiological evidence that AI offloading suppresses the cognitive effort required to build lasting skills.</span>
+              <span class="card-source">MIT Media Lab · Preprint</span>
+              <span class="card-date">December 2025 revision</span>
+              <span class="card-headline">Brain activity varied by writing tool</span>
+              <span class="card-subtext">Researchers measured adults during a writing task. It did not measure long-term effects on children.</span>
             </div>
           </div>
-          <div class="hero-bg-card" style="flex:0.9;">
-            <img src="assets/youtube-brain-experts.webp" alt="YouTube video thumbnail featuring experts discussing AI&apos;s effect on the developing brain" loading="lazy" decoding="async">
+          <div class="hero-bg-card card-dark">
             <div class="card-top-gradient"></div>
             <div class="card-content">
-              <span class="card-source">YouTube</span>
-              <span class="card-date">Aug 18, 2025</span>
-              <span class="card-headline">Brain Experts Warning: Watch Before Using ChatGPT Again</span>
-              <span class="card-subtext">Neuroscientists explain that what starts as convenience becomes dependency - repeated AI use for learning tasks reduces the neural engagement students need to retain and transfer knowledge.</span>
+              <span class="card-source">EdWorkingPapers · Working paper</span>
+              <span class="card-date">October 2026</span>
+              <span class="card-headline">A university trial found lower grades with access to AI</span>
+              <span class="card-subtext">Researchers compared sections of the same courses. About 15% of students offered the tool used it.</span>
             </div>
           </div>
         </div>
 
         <!-- Column 2 -->
         <div class="wall-col">
-          <div class="hero-bg-card" style="flex:0.85;">
-            <img src="assets/cnn-ai-brainpower.webp" alt="CNN news article headline: Study says using AI could cost you brainpower" loading="eager" decoding="async">
+          <div class="hero-bg-card card-dark">
             <div class="card-top-gradient"></div>
             <div class="card-content">
-              <span class="card-source">CNN</span>
-              <span class="card-date">June 20, 2025</span>
-              <span class="card-headline">Using AI Could Cost You Brainpower</span>
+              <span class="card-source">GCSE science · Preprint</span>
+              <span class="card-date">September 2026</span>
+              <span class="card-headline">Students scored higher on science practice tests</span>
+              <span class="card-subtext">After four weeks, 644 of 929 students completed the tests. The trial did not measure final GCSE grades.</span>
             </div>
           </div>
-          <div class="hero-bg-card" style="flex:1.4;">
-            <img src="assets/wapo-stanford.avif" alt="Washington Post article on Stanford research about AI use among students" loading="lazy" decoding="async">
+          <div class="hero-bg-card card-dark">
             <div class="card-top-gradient"></div>
             <div class="card-content">
-              <span class="card-source">Washington Post &middot; Stanford</span>
-              <span class="card-date">Feb 2026</span>
-              <span class="card-headline">Students Who Used AI Then Performed Far Worse Without It</span>
+              <span class="card-source">PNAS · High school math</span>
+              <span class="card-date">June 2025</span>
+              <span class="card-headline">Better practice scores can hide a gap on test day</span>
+              <span class="card-subtext">Students who practiced with unrestricted AI scored lower on an unaided exam. Results differed with a guided tutor.</span>
             </div>
           </div>
         </div>
 
         <!-- Column 3 -->
         <div class="wall-col">
-          <div class="hero-bg-card" style="flex:1.1;">
+          <div class="hero-bg-card">
             <picture>
               <source media="(max-width: 820px)" type="image/webp" srcset="assets/hero-npr-mobile-640.webp 640w, assets/hero-npr-mobile-960.webp 960w" sizes="(max-width: 560px) 55vw, 50vw">
-              <img src="assets/npr-brookings.webp" alt="NPR article citing Brookings research on AI in K-12 classrooms" loading="eager" decoding="async">
+              <img src="assets/npr-brookings.webp" alt="" loading="eager" decoding="async">
             </picture>
             <div class="card-top-gradient"></div>
             <div class="card-content">
-              <span class="card-source">NPR &middot; Brookings</span>
+              <span class="card-source">Brookings · Research review</span>
               <span class="card-date">January 2026</span>
-              <span class="card-headline">50-Country Study: AI Undermines Children&rsquo;s Foundational Development</span>
-              <span class="card-subtext">Spanning over a million students, the Brookings study found that early, unstructured AI use delays development of foundational reasoning and literacy - skills built only through effortful practice, not shortcut.</span>
+              <span class="card-headline">How should schools weigh AI risks?</span>
+              <span class="card-subtext">Brookings consulted more than 500 people across 50 countries and reviewed over 400 studies on AI and education.</span>
             </div>
           </div>
-          <div class="hero-bg-card" style="flex:1.15;">
-            <img src="assets/brookings-fortune.webp" alt="Brookings analysis published in Fortune on AI&apos;s impact on student cognition" loading="lazy" decoding="async">
+          <div class="hero-bg-card card-dark">
             <div class="card-top-gradient"></div>
             <div class="card-content">
-              <span class="card-source">Brookings &middot; Fortune</span>
-              <span class="card-date">Jan 2026</span>
-              <span class="card-headline">&ldquo;Students can&rsquo;t reason. They can&rsquo;t think.&rdquo;</span>
-              <span class="card-subtext">Faculty across selective institutions now report students arriving unable to construct an argument or work through multi-step problems. Among middle schoolers, concern about AI harming critical thinking jumped from 48% to 68% in seven months. (EdWeek, March 2026)</span>
+              <span class="card-source">RAND · Student survey</span>
+              <span class="card-date">March 2026</span>
+              <span class="card-headline">More students report using AI for homework</span>
+              <span class="card-subtext">In December 2025, 62% of students surveyed said they used AI for homework, up from 48% in May.</span>
             </div>
           </div>
         </div>
@@ -2615,9 +2662,9 @@ h4 {
             <em>Lasting insight for schools.</em>
           </h1>
           <hr class="hero-rule">
-          <p class="hero-descriptor">A guided workspace grounded in your curriculum. AI that asks instead of answers, building insight teachers, advisors, and parents can act on.</p>
+          <p class="hero-descriptor">Orchen asks students to explain their thinking using your class materials. Teachers, advisors and parents can see where they need help.</p>
           <div class="hero-ctas">
-            <a href="#contact" class="hero-cta">Apply for a founding spot <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></a>
+            <a href="#contact" class="hero-cta">Explore the free pilot <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></a>
             <a href="https://app.orchen.ai" class="hero-cta-secondary" target="_blank" rel="noopener">Try the demo</a>
           </div>
           <p class="hero-cohort-note"><strong>3 spots remaining for Spring 2027.</strong><span>Stay after the pilot and get 30% off, locked in for 3 paid years.</span></p>
@@ -2880,7 +2927,7 @@ h4 {
     <section class="device-note has-page-background">
       <div class="page-background" aria-hidden="true"></div>
       <div class="container">
-        <p class="animate-in">Orchen runs as a software application on your school's existing devices, iPads, MacBooks, or any managed fleet. For schools that want network-level enforcement on managed devices, a pre-configured device layer is available as an optional add-on. No IT setup required either way.</p>
+        <p class="animate-in">Students can use Orchen in a browser on school devices. If your school needs network controls, Emil can review device compatibility and setup with your technology team before the pilot.</p>
       </div>
     </section>
 
@@ -2897,7 +2944,7 @@ h4 {
             <a class="classroom-trial-cta classroom-trial-cta--outline" href="mailto:emil@orchen.ai?subject=Orchen%20classroom%20trial%20request&amp;body=Hi%20Emil%2C%0D%0A%0D%0AI%27d%20like%20to%20try%20Orchen%20with%20my%20class.%20Could%20you%20help%20me%20set%20up%20a%20classroom%20trial%3F%0D%0A%0D%0AName%3A%0D%0ASchool%3A%0D%0AGrade%20and%20subject%3A%0D%0AApproximate%20class%20size%3A%0D%0ALesson%20or%20unit%3A%0D%0APreferred%20start%20date%3A%0D%0A%0D%0APlease%20let%20me%20know%20the%20next%20steps%20for%20setup%20and%20what%20my%20school%20needs%20to%20complete%20before%20students%20use%20Orchen.%0D%0A%0D%0AThank%20you%21" data-classroom-trial aria-describedby="demo-classroom-trial-note">Request a classroom trial <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></a>
           </div>
           <p class="classroom-trial-note" id="demo-classroom-trial-note">Want to try it with your students? Email Emil to arrange setup for your class.</p>
-          <a class="demo-alt" href="#contact">or book a guided walkthrough</a>
+          <a class="demo-alt" href="#contact">or request a guided walkthrough</a>
         </div>
       </div>
     </section>
@@ -2942,9 +2989,9 @@ h4 {
                   <span class="school-review__toggle" aria-hidden="true"><svg class="ui-icon ui-icon--plus" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#plus"></use></svg></span>
                 </summary>
                 <div class="school-review__answer">
-                  <p class="school-review__preview">School leaders in the Archdiocese of New York are evaluating Orchen this fall.</p>
-                  <p>We&rsquo;re in the process of signing schools for our spring 2027 pilot. Spots are limited so Emil can personally set up and support each founding school. Your school could help shape the cohort.</p>
-                <p>We&rsquo;re intentionally small this year. Every founding school works directly with Emil, the founder, from configuration and training through the pilot. <a href="/founding-schools/">Explore the founding school opportunity</a>.</p>
+                  <p class="school-review__preview">We’re recruiting our first group of founding schools for spring 2027.</p>
+                  <p>The pilot starts with one class for about six weeks. Your teachers help decide what to test and which signs of independent learning to look for.</p>
+                <p>Emil, Orchen’s founder, works directly with each school on setup, training and support. <a href="/founding-schools/">Explore the founding school opportunity</a>.</p>
                 </div>
               </details>
               <details class="school-review__question" id="founder-support">
@@ -2957,7 +3004,7 @@ h4 {
                 <div class="school-review__answer">
                   <p class="school-review__preview">Work directly with Emil on setup and training. Orchen runs in the browser on the devices your school already has.</p>
                   <p>Founding schools work directly with Emil for configuration, training, and support. That access is reserved for the founding cohort, and your teachers help shape what we build next.</p>
-                <p>Training is planned for January 2027, with remote onboarding available. Orchen works on iPads, Chromebooks, MacBooks, and other school-managed devices. The optional network-enforcement device layer can be added later.</p>
+                <p>Training is planned for January 2027, with remote onboarding available. Orchen works on iPads, Chromebooks, MacBooks, and other school-managed devices. Emil can review optional network controls with your technology team.</p>
                 </div>
               </details>
               <details class="school-review__question" id="pilot-pricing">
@@ -3088,8 +3135,8 @@ h4 {
                   <span class="school-review__toggle" aria-hidden="true"><svg class="ui-icon ui-icon--plus" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#plus"></use></svg></span>
                 </summary>
                 <div class="school-review__answer">
-                  <p class="school-review__preview">It&rsquo;s scheduled before any paid agreement, and founding schools receive the results first. Until then, Emil walks your technical team through the live system.</p>
-                <p>Orchen runs on Supabase, whose infrastructure is SOC 2 Type 2 audited. Bring your reviewer to explore our <a href="/trust#security-architecture">security practices</a> and <a href="/trust#assessment-status">security review schedule</a>.</p>
+                  <p class="school-review__preview">We plan to complete an independent security review before any paid agreement and share the results with founding schools first. Until then, Emil can walk your technical team through the live system.</p>
+                <p>Orchen runs on Supabase, whose infrastructure is SOC 2 Type 2 audited. Bring your reviewer to explore our <a href="/trust#security-architecture">security practices</a> and <a href="/trust#assessment-status">security review plans</a>.</p>
                 </div>
               </details>
             </div>
@@ -3101,7 +3148,7 @@ h4 {
                 <h3 id="school-review-documents">Documents for your team</h3>
                 <p>Privacy and security details to share with your school.</p>
               </div>
-              <a class="school-review__request" href="mailto:emil@orchen.ai?subject=Orchen%20school%20review&body=Hello%20Emil%2C%0A%0AWe%20would%20like%20to%20discuss%20Orchen%27s%20student%20data%20terms%20and%20scheduled%20security%20review.%0A%0ASchool%20or%20diocese%3A%20%0ARole%3A%20%0AOur%20data%20agreement%20requirements%3A%20">Ask Emil <span aria-hidden="true">&nbsp;<svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></span></a>
+              <a class="school-review__request" href="mailto:emil@orchen.ai?subject=Orchen%20school%20review&body=Hello%20Emil%2C%0A%0AWe%20would%20like%20to%20discuss%20Orchen%27s%20student%20data%20terms%20and%20planned%20security%20review.%0A%0ASchool%20or%20diocese%3A%20%0ARole%3A%20%0AOur%20data%20agreement%20requirements%3A%20">Ask Emil <span aria-hidden="true">&nbsp;<svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></span></a>
             </div>
             <div class="school-review__documents">
               <a class="school-review__document" href="/trust"><span>Trust Center<small>Controls, providers &amp; assessment status</small></span><span aria-hidden="true"><svg class="ui-icon ui-icon--arrow-up-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-up-right"></use></svg></span></a>
@@ -3221,18 +3268,26 @@ h4 {
         <span class="eyebrow contact-eyebrow">Spring 2027 founding schools</span>
         <!-- Availability and offer supplied by the founder; update as places are filled. -->
         <h2 class="contact-headline">3 spots remaining <em>for Spring 2027.</em></h2>
-        <p class="contact-sub">Founding schools shape what we build next. Later schools inherit it. If you stay after the pilot, get <strong>30% off your school license, locked in for the first 3 paid years.</strong></p>
+        <p class="contact-sub">Try Orchen free in <strong>one class for about six weeks.</strong> You and your teachers choose what to test. There’s no obligation to buy.</p>
 
         <div class="contact-next animate-in">
           <div><strong>Direct founder access</strong><span>work with Emil on setup, the pilot, and your school&rsquo;s feedback</span></div>
           <div><strong>January training</strong><span>personal onboarding with Emil, with remote training available</span></div>
-          <div><strong>Your founding school rate</strong><span>30% off for your first 3 paid years; this rate won&rsquo;t be offered again</span></div>
+          <div><strong>Your founding school rate</strong><span>30% off your school license for your first three paid years if you continue</span></div>
         </div>
 
-        <form class="contact-form" id="demo-form">
-          <p class="cohort-form-intro">Tell us about your school. Emil will follow up to discuss your pilot, arrange a walkthrough, and coordinate onboarding with your team.</p>
+        <form class="contact-form" id="demo-form" method="post" action="https://formspree.io/f/xeepplga">
+          <p class="cohort-form-intro">Tell us what you’d like to explore. Emil will follow up by email. You can request a walkthrough without applying for a pilot.</p>
+          <div class="form-group">
+            <label for="interest">How can we help?</label>
+            <select id="interest" name="interest">
+              <option value="General inquiry">I have a question</option>
+              <option value="Walkthrough">I’d like a walkthrough</option>
+              <option value="Founding pilot">I’d like to apply for the pilot</option>
+            </select>
+          </div>
           <input type="hidden" name="form-type" value="spring-2027-founding-school-interest">
-          <p class="form-hidden" aria-hidden="true"><label>Skip: <input name="bot-field" tabindex="-1"></label></p>
+          <p class="form-hidden" aria-hidden="true"><label>Skip: <input name="_gotcha" autocomplete="off" tabindex="-1"></label></p>
           <div class="form-row">
             <div class="form-group">
               <label for="name">Name</label>
@@ -3255,7 +3310,7 @@ h4 {
             <label for="message">Anything you'd like to share <em>(optional)</em></label>
             <textarea id="message" name="message" rows="3" placeholder="What's driving your interest?"></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Apply for a founding spot <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></button>
+          <button type="submit" class="btn btn-primary">Send inquiry <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></button>
           <p class="form-agree">By submitting this form you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</p>
         </form>
 
@@ -3530,6 +3585,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const isSchoolReview = target === schoolReview || schoolReview.contains(target);
         if (isSchoolReview) revealSchoolTarget(target);
         if (isSchoolReview && window.location.hash !== href) window.history.pushState(null, '', href);
+        if (href === '#contact') {
+          const interest = document.getElementById('interest');
+          if (anchor.matches('.demo-alt')) interest.value = 'Walkthrough';
+          else if (anchor.matches('.hero-cta, .mobile-cta-bar, .btn-nav')) interest.value = 'Founding pilot';
+        }
         const offset = nav.getBoundingClientRect().height + (isSchoolReview ? 24 : 0);
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top, behavior: reduceMotion ? 'instant' : 'smooth' });
@@ -3541,7 +3601,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const demoForm = document.getElementById('demo-form');
   const toast = document.createElement('div');
   toast.className = 'toast';
-  toast.textContent = 'Founding school inquiry received. Emil will be in touch.';
+  toast.setAttribute('role', 'status');
+  toast.textContent = 'Inquiry received. Emil will follow up by email.';
   document.body.appendChild(toast);
 
   const showToast = () => {
@@ -3557,7 +3618,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = 'Sending…';
       btn.disabled = true;
       try {
-        const res = await fetch('https://formspree.io/f/xeepplga', {
+        const res = await fetch(demoForm.action, {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
           body: new FormData(demoForm),
@@ -3566,10 +3627,10 @@ document.addEventListener('DOMContentLoaded', () => {
           demoForm.reset();
           showToast();
         } else {
-          btn.textContent = 'Something went wrong - try again';
+          btn.textContent = 'Could not send. Try again or email Emil.';
         }
       } catch {
-        btn.textContent = 'Something went wrong - try again';
+        btn.textContent = 'Could not send. Try again or email Emil.';
       } finally {
         btn.disabled = false;
         if (btn.textContent === 'Sending…') btn.innerHTML = originalButtonLabel;
