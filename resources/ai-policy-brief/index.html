@@ -10,11 +10,11 @@
   <link rel="manifest" href="/site.webmanifest?v=20261107-color">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The AI Policy Brief for School Leaders, Orchen</title>
-  <meta name="description" content="A board-ready brief on AI in K–12: the cited research, a decision framework for school leadership, and a policy checklist. Free, no signup required to read.">
+  <meta name="description" content="Compare three approaches to AI in schools. Read the evidence and use twelve questions to review learning, privacy and teacher workload before a pilot.">
   <link rel="canonical" href="https://orchen.ai/resources/ai-policy-brief/">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="The AI Policy Brief for School Leaders, Orchen">
-  <meta property="og:description" content="The cited research, a decision framework, and a policy checklist, written to be forwarded to a board as-is.">
+  <meta property="og:description" content="A free guide to the research, three school policy options and twelve questions to ask before an AI pilot.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://orchen.ai/resources/ai-policy-brief/">
   <meta property="og:image" content="https://orchen.ai/assets/social/resources-ai-policy-brief.png">
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="Orchen">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The AI Policy Brief for School Leaders, Orchen">
-  <meta name="twitter:description" content="The cited research, a decision framework, and a policy checklist for school leadership.">
+  <meta name="twitter:description" content="A free guide to the research, three school policy options and twelve questions to ask before an AI pilot.">
   <meta name="twitter:image" content="https://orchen.ai/assets/social/resources-ai-policy-brief.png">
   <link rel="stylesheet" href="/assets/site.css">
   <style>
@@ -65,16 +65,36 @@
       margin-bottom: 0.4rem;
     }
     .s-dark .brief-figure { color: var(--amber); }
+    body.site-warm-refresh .s-dark:not(.contact-section):not(.cta) .feature-cell a.research-cite {
+      display: block;
+      margin-top: 0.6rem;
+      color: #236153;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
     .brief-figure.in-cell { margin-bottom: 0.5rem; font-size: clamp(2rem, 4vw, 2.6rem); }
+    body.site-warm-refresh .toast {
+      width: max-content;
+      max-width: calc(100% - 2rem);
+      white-space: normal;
+    }
+    @media (max-width: 768px) {
+      .brief-meta .brief-edition { display: block; }
+      .brief-meta .edition-divider { display: none; }
+      body.site-warm-refresh .toast { bottom: 5rem; }
+      #brief-form .btn-cta { white-space: normal; max-width: 100%; }
+    }
     @media (min-width: 760px) {
       .checklist { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
     }
     @media print {
       .checklist { display: block !important; }
-      .nav, .crosslinks, .no-print, .btn-cta, .btn-secondary { display: none !important; }
+      .check-item, .feature-cell, .row { break-inside: avoid; }
+      .nav, .crosslinks, .no-print, .btn-cta, .btn-secondary, .mobile-cta-bar { display: none !important; }
       .hero { padding-top: 2rem; padding-bottom: 1.5rem; }
       .section { padding-block: 1.75rem; }
       .s-dark, .hero-dark { background: #fff !important; color: var(--ink) !important; }
+      .s-dark :is(h2, .ed-head__lead, .eyebrow, .brief-scope) { color: var(--ink) !important; }
       .s-dark .sec-h2, .s-dark .row-head, .hero-dark .hero-h1 { color: var(--ink) !important; }
       .s-dark .sec-body, .s-dark .row-body, .hero-dark .hero-sub { color: var(--ink-muted) !important; }
       .s-dark .brief-figure { color: var(--green) !important; }
@@ -101,7 +121,7 @@
     ]
   }
   </script>
-    <link rel="preload" href="/assets/fonts/playfair-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/playfair-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/lora-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/refine.css?v=20261107-color">
   <link rel="stylesheet" href="/assets/editorial.css?v=20261107-color">
@@ -147,8 +167,8 @@
       <div class="container">
         <span class="eyebrow">Resource &middot; For School Leadership</span>
         <h1 class="hero-h1">The AI Policy Brief for School Leaders.</h1>
-        <p class="hero-sub">The cited research, a decision framework, and a policy checklist, written to be forwarded to a board, a faculty meeting, or a parents' association as-is. Free to read; no signup required.</p>
-        <p class="brief-meta">July 2026 edition &middot; ~8 minute read &middot; <a href="/assets/orchen-ai-policy-brief.pdf" style="color: inherit; border-bottom: 1px solid currentColor;">Download PDF</a></p>
+        <p class="hero-sub">What should students be able to do on their own after using AI? Bring these findings, three policy options and twelve questions to your next faculty or board meeting.</p>
+        <p class="brief-meta"><span class="brief-edition"><time class="brief-date" datetime="2026-12-15">December 15, 2026</time> edition</span><span class="edition-divider"> &middot; </span>3 pages &middot; <a href="/assets/orchen-ai-policy-brief.pdf?v=20261215" style="color: inherit; border-bottom: 1px solid currentColor;">Download PDF</a></p>
       </div>
     </section>
 
@@ -158,12 +178,12 @@
       <div class="container">
         <div class="section-inner">
           <div class="green-note" style="max-width: 760px;">
-            <strong>Want the printable version?</strong> <a href="/assets/orchen-ai-policy-brief.pdf" style="color: var(--green); border-bottom: 1px solid var(--green-pale);">Download the PDF</a>, or print this page directly (it prints cleanly). If you'd like it emailed, plus future editions as the research updates, leave your address below. Nothing else; no drip campaign.
+            <strong>Prefer a print copy?</strong> <a href="/assets/orchen-ai-policy-brief.pdf?v=20261215" style="color: var(--green); border-bottom: 1px solid var(--green-pale);">Download the PDF</a> for free without signing up. To request this brief and future editions by email, enter your work address below.
           </div>
-          <form class="std-form form-light" id="brief-form" style="flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 1rem; max-width: 760px;">
-            <p class="form-hidden" aria-hidden="true"><label>Skip: <input name="bot-field" tabindex="-1"></label></p>
+          <form class="std-form form-light" id="brief-form" method="post" action="https://formspree.io/f/xeepplga" style="flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 1rem; max-width: 760px;">
+            <p class="form-hidden" aria-hidden="true"><label>Skip: <input name="_gotcha" autocomplete="off" tabindex="-1"></label></p>
             <input type="hidden" name="form-type" value="policy-brief-request">
-            <div class="form-group" style="flex: 1; min-width: 260px;">
+            <div class="form-group" style="flex: 1; min-width: min(260px, 100%);">
               <label for="email">Work email</label>
               <input type="email" id="email" name="email" placeholder="s.chen@westfieldacademy.edu" required autocomplete="email">
             </div>
@@ -181,44 +201,44 @@
           <div class="ed-head">
             <div class="ed-head__title">
               <span class="eyebrow">Part One &middot; The Evidence</span>
-              <h2 class="sec-h2">The research brief.</h2>
+              <h2 class="sec-h2">What the research tells us.</h2>
               <hr class="ed-rule">
             </div>
-            <p class="ed-head__lead">The cited research in one place, and the single shape it forms: students are using AI to skip the thinking, and the cognitive baseline was already falling before it arrived.</p>
+            <p class="ed-head__lead">Three trials tested specific tools. Two surveys asked students and college faculty about their experiences with AI.</p>
           </div>
           <div class="feature-grid cols-2">
             <div class="feature-cell">
-              <div class="brief-figure in-cell">95%</div>
-              <h3 class="feature-cell__head">Student-AI activity is overwhelmingly work-completion, not learning.</h3>
-              <p class="feature-cell__body">Across 1.2 million monitored student-AI sessions in 1,300+ districts, 95% of interactions were students attempting to have the AI complete assigned work entirely. <em>Education Week / Securly, March 2026.</em></p>
+              <div class="brief-figure in-cell">g = 0.33</div>
+              <h3 class="feature-cell__head">Science practice scores were higher with a tutor.</h3>
+              <p class="feature-cell__body">In England, students using Medly for four weeks scored about a third of a standard deviation above peers studying on their own. Only 644 of 929 took the follow-up test, which used GCSE science practice questions. <a class="research-cite" href="https://arxiv.org/abs/2609.14789" target="_blank" rel="noopener">Harrison et al. · September 13, 2026 · Preprint &#8599;</a></p>
+            </div>
+            <div class="feature-cell">
+              <div class="brief-figure in-cell">&minus;0.37 SD</div>
+              <h3 class="feature-cell__head">College grades were lower in one trial.</h3>
+              <p class="feature-cell__body">Among 1,353 undergraduates in matching course sections, grades averaged 0.37 standard deviations lower in sections offered an AI assistant. Most instructors chose direct instruction. About 15% of students offered access used it. <a class="research-cite" href="https://edworkingpapers.com/ai26-1598" target="_blank" rel="noopener">Liu et al. · October 2026 · Working paper &#8599;</a></p>
+            </div>
+            <div class="feature-cell">
+              <div class="brief-figure in-cell">&minus;17%</div>
+              <h3 class="feature-cell__head">Students did better in practice and worse on a test.</h3>
+              <p class="feature-cell__body">At one high school in Turkey, students who practiced math with a basic GPT-4 assistant scored 17% below the group without AI on a later test without help. Students using a tutor with teacher-designed hints scored about the same as the control group. <a class="research-cite" href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener">Bastani et al. · PNAS · June 25, 2025 &#8599;</a></p>
             </div>
             <div class="feature-cell">
               <div class="brief-figure in-cell">84%</div>
-              <h3 class="feature-cell__head">Faculty closest to the work see originality declining.</h3>
-              <p class="feature-cell__body">84% of college faculty report AI is directly reducing student originality and deep engagement, near-universal agreement among the people who grade the work. <em>College Board, February 2026.</em></p>
+              <h3 class="feature-cell__head">College faculty worried about originality.</h3>
+              <p class="feature-cell__body">Of 2,963 faculty respondents, 84% agreed that AI tools make it harder for students to express their own ideas. The survey asked for opinions. It did not test students’ writing. <a class="research-cite" href="https://research.collegeboard.org/media/pdf/ai-research-brief-3-vf.pdf#page=17" target="_blank" rel="noopener">College Board · February 2026 · Figure 10 &#8599;</a></p>
             </div>
             <div class="feature-cell">
               <div class="brief-figure in-cell">67%</div>
-              <h3 class="feature-cell__head">Students themselves now report the cognitive cost.</h3>
-              <p class="feature-cell__body">67% of students say, in their own words, that using AI for schoolwork is eroding their critical thinking, up from 54% earlier in the same school year. <em>RAND Corporation, March 2026.</em></p>
+              <h3 class="feature-cell__head">Students voiced concern about critical thinking.</h3>
+              <p class="feature-cell__body">In December 2025, 67% of students surveyed believed greater AI use for schoolwork could harm critical thinking, up from 54% in February. RAND asked about students in general. <a class="research-cite" href="https://www.rand.org/pubs/research_reports/RRA4742-1.html" target="_blank" rel="noopener">RAND · March 17, 2026 · Survey &#8599;</a></p>
             </div>
             <div class="feature-cell">
-              <div class="brief-figure in-cell">48&rarr;62%</div>
-              <h3 class="feature-cell__head">Adoption crossed into the majority in eight months.</h3>
-              <p class="feature-cell__body">The share of students using AI for homework rose from 48% to 62% between May and December 2025, driven almost entirely by middle and high schoolers, the age range where habits of effortful learning form. <em>RAND Corporation, March 2026.</em></p>
-            </div>
-            <div class="feature-cell">
-              <div class="brief-figure in-cell">&minus;7 pts</div>
-              <h3 class="feature-cell__head">The U.S. cognitive baseline was already weakening.</h3>
-              <p class="feature-cell__body">U.S. nine-year-olds posted their first-ever NAEP math decline (−7 points, 2020–22) and the largest reading drop since 1990. AI did not create a learning crisis; it arrived during one. <em>NCES, NAEP 2022.</em></p>
-            </div>
-            <div class="feature-cell">
-              <div class="brief-figure in-cell">&minus;15 pts</div>
-              <h3 class="feature-cell__head">The decline is global, and predates the pandemic explanation.</h3>
-              <p class="feature-cell__body">PISA 2022 recorded the steepest math decline in the program's history across 81 economies. OECD analysis found the drop began before COVID and continued after reopenings. <em>OECD, December 2023.</em></p>
+              <div class="brief-figure in-cell">62%</div>
+              <h3 class="feature-cell__head">More students used AI for homework.</h3>
+              <p class="feature-cell__body">Reported AI use for homework rose from 48% in May 2025 to 62% in December. The December survey covered 1,214 U.S. students ages 12 to 29. <a class="research-cite" href="https://www.rand.org/pubs/research_reports/RRA4742-1.html" target="_blank" rel="noopener">RAND · March 17, 2026 · Survey &#8599;</a></p>
             </div>
           </div>
-          <p class="sec-body" style="margin-top: 2rem; font-size: 0.9375rem;">Full citations and context: <a href="/the-problem" style="color: inherit; border-bottom: 1px solid rgba(237,233,228,0.35);">orchen.ai/the-problem</a></p>
+          <p class="sec-body brief-scope" style="margin-top: 2rem; font-size: 0.9375rem;">None of these studies evaluated Orchen. For sources and study limitations, visit <a href="/the-problem/" style="color: inherit; text-decoration: underline;">orchen.ai/the-problem</a>.</p>
         </div>
       </div>
     </section>
@@ -229,30 +249,30 @@
       <div class="container">
         <div class="editorial-layout">
           <aside class="sidenote">
-            <strong>Governance &amp; liability</strong><br>
-            Option B quietly shifts data liability from the vendor to the school: consumer terms of service are not written to satisfy FERPA or COPPA obligations.
+            <strong>A classroom test.</strong><br>
+            Pick one assignment. Ask a teacher, a student and a parent to explain what help the policy allows. If their answers differ, revise the instructions together.
           </aside>
           <span class="eyebrow">Part Two &middot; The Decision Framework</span>
-          <h2 class="sec-h2">Three honest options, and what each one costs.</h2>
+          <h2 class="sec-h2">Three ways to set school policy.</h2>
           <div class="rows">
             <div class="row">
               <span class="row-eyebrow">Option A</span>
-              <h3 class="row-head">Ban AI on school networks and devices.</h3>
-              <p class="row-body"><strong>What it buys:</strong> a clear public position and short-term board comfort. <strong>What it costs:</strong> the activity moves to personal devices within weeks. The school loses all visibility, the policy becomes unenforceable theater, and students learn that the institution's rules and reality don't match. Roughly 40% of schools have chosen this; monitoring data shows usage continues regardless.</p>
+              <h3 class="row-head">Restrict AI on school devices and networks.</h3>
+              <p class="row-body">A restriction gives teachers a clear rule for independent work on school devices. Students may still have access at home, and some use assistive tools with built-in AI.<br><strong>Try this.</strong> Give students a sample assignment with a clear rule for each step. List approved accommodations and a way to work without a personal account.</p>
             </div>
             <div class="row">
               <span class="row-eyebrow">Option B</span>
-              <h3 class="row-head">Permit consumer AI with guidelines.</h3>
-              <p class="row-body"><strong>What it buys:</strong> honesty about reality and low cost. <strong>What it costs:</strong> the school is endorsing tools designed for task completion, with no pedagogy, no school visibility, no crisis routing, and student data on consumer terms. Guidelines without an environment to apply them in are advice, not policy. The gap between submitted work and actual understanding keeps widening, invisibly.</p>
+              <h3 class="row-head">Allow specific uses of consumer AI.</h3>
+              <p class="row-body">Teachers can allow a student to brainstorm questions or request feedback on a draft. Different services have different age limits, privacy terms and costs.<br><strong>Try this.</strong> Name the tools and tasks the school has reviewed. Show students what information to leave out, how to acknowledge help and how to check a response against a source.</p>
             </div>
             <div class="row">
               <span class="row-eyebrow">Option C</span>
-              <h3 class="row-head">Provide a governed environment, and set policy around it.</h3>
-              <p class="row-body"><strong>What it buys:</strong> an AI the school configured to teach rather than complete work, structured visibility for faculty and parents, crisis detection that routes to a counselor, and a defensible data posture. <strong>What it costs:</strong> budget, an implementation effort, and understanding that a school governs its own environment rather than the open internet, which is exactly why that environment needs to be one students genuinely prefer to use. This is the only option where the school is making a decision rather than reacting to one.</p>
+              <h3 class="row-head">Pilot a tool the school manages.</h3>
+              <p class="row-body">A school can choose a tool that lets teachers set limits and review student work. Staff need time to evaluate the settings, prepare lessons and respond to concerns.<br><strong>Try this.</strong> Start with one class after the school completes its review. Give students a similar problem to solve independently, record teacher time and agree on when to stop or expand.</p>
             </div>
           </div>
           <div class="legal-note" style="margin-top: 2.5rem;">
-            <strong>A note on who's telling you this.</strong> This brief is published by Orchen, which sells a governed AI environment, so Option C is, transparently, our business. We've tried to state all three options at their strongest. Whichever direction your school takes, the checklist below applies to any vendor you evaluate, including us.
+            <strong>About this brief.</strong> Orchen publishes this guide and offers a school-managed AI tool. Use the same questions and evidence standards for every provider, including Orchen.
           </div>
         </div>
       </div>
@@ -266,24 +286,24 @@
           <div class="ed-head">
             <div class="ed-head__title">
               <span class="eyebrow">Part Three &middot; The Policy Checklist</span>
-              <h2 class="sec-h2">Twelve questions to settle before any deployment.</h2>
+              <h2 class="sec-h2">Twelve questions before a pilot.</h2>
               <hr class="ed-rule">
             </div>
-            <p class="ed-head__lead">Use this in a leadership meeting or send it to any vendor, including us. The quality of the answers tells you most of what you need to know.</p>
+            <p class="ed-head__lead">Assign each question to a staff member. Record the evidence, who will follow up and what still needs approval before students get access.</p>
           </div>
           <div class="checklist">
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Does the AI complete student work, or does it require student thinking before it proceeds?<span class="sub">Ask for a live demonstration of a student asking for the answer directly.</span></span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Is the pedagogical behavior architectural, or a mode students can switch off?</span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">What do teachers see, and is it synthesis or surveillance?<span class="sub">Raw transcript access at scale is both a privacy problem and a workload problem.</span></span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">What do parents see, and who controls that, the school or the vendor?</span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">How long are student conversations retained, and is the answer specific?<span class="sub">"Per our privacy policy" is not a number. Get a number.</span></span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Is student data used to train AI models, the vendor's or their providers'?</span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">What happens when a student types something concerning?<span class="sub">Who at the school is notified, how fast, and is there a tracked lifecycle?</span></span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Is staff access to student data logged, and can the school review the log?</span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">How does under-13 consent actually work, and what happens without it?</span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Can the school export everything and exit cleanly?<span class="sub">Ask for the export format and the post-termination deletion window in writing.</span></span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">What certifications exist today, and what does the vendor admit it doesn't have yet?<span class="sub">A vendor that volunteers its gaps is telling you how it will behave under pressure.</span></span></div>
-            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Can a pilot be scoped small enough that failure costs weeks, not budget?</span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">How does the tool respond when a student asks for the answer?<span class="sub">Try it with a sample assignment and ask again after the first hint.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">How will teachers check what students can do independently?<span class="sub">Agree on a short follow-up task that students complete without AI.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">What can teachers see, and how long does review take?<span class="sub">Ask a teacher to review a sample class and identify one useful next step.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">What can families see, and who sets those permissions?<span class="sub">Walk through the parent and student views using fictional accounts.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">How long does each provider keep student work and conversations?<span class="sub">Get retention periods for messages, files and backups in writing.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Can the vendor or its providers use student data to train models?<span class="sub">Check the contract for what happens to prompts, uploads and feedback.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Who responds if a student shares something concerning?<span class="sub">Ask about missed alerts, response times and the plan outside school hours.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Can the school review who accessed a student’s records?<span class="sub">Ask for a sample access log and check which actions it captures.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">What permissions does each age group need, including children under 13?<span class="sub">Review the consent process and the alternative for students who opt out.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">How can the school retrieve and delete records when the pilot ends?<span class="sub">Request a sample export and a written timeline for deletion.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">Which independent security reviews has the provider completed?<span class="sub">Check the date, the scope of the review and any unresolved findings.</span></span></div>
+            <div class="check-item"><span class="check-box" aria-hidden="true"></span><span class="check-text">What will it cost to continue, and who decides?<span class="sub">Set a review date and agree on learning goals, staff hours and a spending limit.</span></span></div>
           </div>
         </div>
       </div>
@@ -294,8 +314,8 @@
       <div class="page-background" aria-hidden="true"></div>
       <div class="container">
         <span class="eyebrow">If Option C Is on Your List</span>
-        <h2 class="cta-h">Run the checklist against us first.</h2>
-        <p class="sec-body">Our answers to all twelve questions are public, in the <a href="/trust" style="color: var(--green); border-bottom: 1px solid var(--green-pale);">Trust Center</a> and the <a href="/platform/" style="color: var(--green); border-bottom: 1px solid var(--green-pale);">platform documentation</a>. Then put us in a room with your hardest reviewer.</p>
+        <h2 class="cta-h">Bring your questions to Orchen.</h2>
+        <p class="sec-body brief-followup">Start with our <a href="/trust/" style="color: var(--green); border-bottom: 1px solid var(--green-pale);">Trust Center</a> and the <a href="/platform/" style="color: var(--green); border-bottom: 1px solid var(--green-pale);">platform documentation</a>. Ask us for a live demonstration.</p>
         <a href="/#contact" class="btn-cta">Book a walkthrough <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></a>
         <p class="cta-alt">Or see the <a href="/founding-schools/">Founding Schools program</a> for pilot structure.</p>
       </div>
@@ -304,7 +324,7 @@
     <!-- CROSS-LINKS -->
     <div class="crosslinks no-print">
       <div class="container crosslinks-inner">
-        Also see: <a href="/the-problem">The full research brief</a><span class="sep">&middot;</span><a href="/solutions/heads-of-school/">For Heads of School</a><span class="sep">&middot;</span><a href="/compare/">Platform comparisons</a>
+        Explore <a href="/the-problem">The full research brief</a><span class="sep">&middot;</span><a href="/solutions/heads-of-school/">For Heads of School</a><span class="sep">&middot;</span><a href="/compare/">Platform comparisons</a>
       </div>
     </div>
 
@@ -340,7 +360,8 @@
     var form = document.getElementById('brief-form');
     var toast = document.createElement('div');
     toast.className = 'toast';
-    toast.textContent = 'On its way, check your inbox shortly.';
+    toast.setAttribute('role', 'status');
+    toast.textContent = 'Thanks. We received your request for the brief.';
     document.body.appendChild(toast);
 
     if (form) {
@@ -350,8 +371,8 @@
         btn.textContent = 'Sending…';
         btn.disabled = true;
         try {
-          var res = await fetch('https://formspree.io/f/xeepplga', {
-            method: 'POST',
+          var res = await fetch(form.action, {
+            method: form.method,
             headers: { 'Accept': 'application/json' },
             body: new FormData(form)
           });

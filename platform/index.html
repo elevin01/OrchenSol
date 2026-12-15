@@ -512,7 +512,7 @@ code {
         <div class="hero-inner">
           <span class="eyebrow">Inside the Platform</span>
           <h1>Every layer of Orchen, in detail.</h1>
-          <p class="hero-sub">Everything under the hood: how the AI is built to teach, what the insight layer actually computes, how six roles are scoped, and the compliance posture your security review will sign off on.</p>
+          <p class="hero-sub">Everything under the hood: how the AI is built to teach, what the insight layer actually computes, how six roles are scoped, and the controls your security team can review.</p>
           <p class="hero-note">For IT directors, curriculum leads, and school heads in active evaluation.</p>
         </div>
         <div class="hero-stack layer-diagram">
@@ -534,7 +534,7 @@ code {
             <span class="layer-band__tag">Layer 03</span>
             <div>
               <span class="layer-band__name">The compliance foundation</span>
-              <span class="layer-band__desc">Row-level security, immutable audit logs, per-school retention, and source deletion within seven days.</span>
+              <span class="layer-band__desc">Row-level security, immutable audit logs, per-school retention, and transcript deletion within seven days by default.</span>
             </div>
           </div>
         </div>
@@ -771,7 +771,7 @@ code {
               <h2>Structured insight, computed nightly, surfaced where it matters.</h2>
               <hr class="ed-rule">
             </div>
-            <p class="ed-head__lead">Every conversation feeds an analysis pipeline that produces structured insight, learning profiles, concept distributions, struggle and strength tags. Source conversations are deleted within seven days; what remains is the synthesis.</p>
+            <p class="ed-head__lead">Every conversation feeds an analysis pipeline that produces structured insight, learning profiles, concept distributions, struggle and strength tags. Orchen deletes transcripts within seven days by default and retains insights according to school policy.</p>
           </div>
         </div>
       </div>
@@ -997,7 +997,7 @@ code {
             <div class="ed-rail__label">
               <span class="ed-rail__num">06</span>
               <span class="eyebrow">Compliance &amp; Security</span>
-              <div class="ed-rail__title">The architecture your security review will pass.</div>
+              <div class="ed-rail__title">What your security team can review.</div>
               <p class="ed-rail__sub">Supabase Postgres with strict row-level security, immutable audit logging, per-school retention, and a service-role isolation model.</p>
             </div>
             <div class="ed-rail__body">
@@ -1015,12 +1015,12 @@ code {
                 <div class="feature-cell">
                   <span class="feature-cell__eyebrow">Data retention</span>
                   <h3 class="feature-cell__head">Per-school policy, swept nightly</h3>
-                  <p class="feature-cell__body">Each school sets retention for messages, sessions, quiz results, and snapshot keep-counts. The <code>pg_cron</code> job runs nightly. Crisis flags are exempt until resolved.</p>
+                  <p class="feature-cell__body">Each school sets retention for messages, sessions, quiz results, and snapshot keep-counts. The <code>pg_cron</code> job runs nightly. Crisis flags are exempt from the transcript deletion window.</p>
                 </div>
                 <div class="feature-cell">
                   <span class="feature-cell__eyebrow">Source deletion</span>
-                  <h3 class="feature-cell__head">Source deleted within seven days</h3>
-                  <p class="feature-cell__body">Source conversations are deleted within seven days of analysis, after the nightly pipeline has distilled them into profiles, concept progress, and narratives. Long-term insight compounds from those distillations, so understanding deepens over the semester with zero need to re-read old chats. Crisis-flagged content is preserved with its context until resolved.</p>
+                  <h3 class="feature-cell__head">Seven-day default for transcripts</h3>
+                  <p class="feature-cell__body">By default, Orchen deletes transcripts within seven days after a conversation ends. Schools can set a longer period if their contract allows it. Crisis flags are exempt from this deletion window.</p>
                 </div>
                 <div class="feature-cell">
                   <span class="feature-cell__eyebrow">Consent management</span>
@@ -1061,7 +1061,7 @@ code {
               <h2>A single conversation, end to end.</h2>
               <hr class="ed-rule">
             </div>
-            <p class="ed-head__lead">The path of one student-AI conversation through Orchen, from creation, through analysis, to deletion. Every step is logged, scoped, and documented.</p>
+            <p class="ed-head__lead">The default retention period starts when a chat ends. Schools can set a longer transcript retention period if their contract allows it. Crisis flags are exempt.</p>
           </div>
           <div class="flow-diagram" style="max-width: 760px; margin-inline: auto;">
             <div class="flow-node">
@@ -1075,7 +1075,7 @@ code {
             <div class="flow-node">
               <div class="flow-node__dot">2</div>
               <div>
-                <div class="flow-node__tag">Day 0–7</div>
+                <div class="flow-node__tag">During the chat</div>
                 <div class="flow-node__head">Live conversation</div>
                 <p class="flow-node__body">Messages save as they happen. Topic classification updates every five messages, concept progress increments, crisis detection scans every message. Still the student's private surface.</p>
               </div>
@@ -1083,7 +1083,7 @@ code {
             <div class="flow-node">
               <div class="flow-node__dot">3</div>
               <div>
-                <div class="flow-node__tag">Day 1–7</div>
+                <div class="flow-node__tag">Nightly</div>
                 <div class="flow-node__head">Nightly analysis</div>
                 <p class="flow-node__body">The pipeline runs nightly: learning profile, concept distribution, and struggle/strength tags update; weekly narratives compile; crisis flags route to the designated counselor.</p>
               </div>
@@ -1091,7 +1091,7 @@ code {
             <div class="flow-node">
               <div class="flow-node__dot">4</div>
               <div>
-                <div class="flow-node__tag">Day 7</div>
+                <div class="flow-node__tag">Within 7 days by default</div>
                 <div class="flow-node__head">Source deletion</div>
                 <p class="flow-node__body">The source conversation is deleted from the messages table. The session row remains with derived insight attached, the synthesis stays, the conversation that produced it is gone.</p>
               </div>
@@ -1099,7 +1099,7 @@ code {
             <div class="flow-node">
               <div class="flow-node__dot">5</div>
               <div>
-                <div class="flow-node__tag">Day 7+</div>
+                <div class="flow-node__tag">After deletion</div>
                 <div class="flow-node__head">Derived insight persists</div>
                 <p class="flow-node__body">Learning profile, concept progress, and longitudinal trajectory remain. The student's own view shows continuing work, flashcards, assignments, goals, not the deleted sources.</p>
               </div>
