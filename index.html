@@ -14,11 +14,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/orchen-brand-kit/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest?v=20261107-color">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orchen | The Learning Environment for Independent Schools</title>
-  <meta name="description" content="Grades show what students know. Orchen shows how they think, a school-governed learning environment where guided work builds a growing picture of every student.">
+  <title>Orchen | School-Governed AI for Student Learning</title>
+  <meta name="description" content="Orchen is school-governed AI for student learning in grades 6–12, with curriculum-grounded guidance, school-defined settings, and insights for educators.">
   <link rel="canonical" href="https://orchen.ai/">
-  <meta property="og:title" content="Orchen | The Learning Environment for Independent Schools">
-  <meta property="og:description" content="Grades show what students know. Orchen shows how they think, a school-governed learning environment where guided work builds a growing picture of every student.">
+  <meta property="og:title" content="Orchen | School-Governed AI for Student Learning">
+  <meta property="og:description" content="Orchen is school-governed AI for student learning in grades 6–12, with curriculum-grounded guidance, school-defined settings, and insights for educators.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://orchen.ai/">
   <meta property="og:image" content="https://orchen.ai/assets/social/home.png">
@@ -28,6 +28,8 @@
   <meta name="twitter:image:alt" content="Orchen | The Learning Environment for Independent Schools">
   <meta property="og:site_name" content="Orchen">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Orchen | School-Governed AI for Student Learning">
+  <meta name="twitter:description" content="Orchen is school-governed AI for student learning in grades 6–12, with curriculum-grounded guidance, school-defined settings, and insights for educators.">
   <meta name="twitter:image" content="https://orchen.ai/assets/social/home.png">
   <style>
 
@@ -2378,7 +2380,7 @@ body.home-page .form-group select:focus { outline: 2px solid #68d9ca; outline-of
     "name": "Orchen",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web, iOS, macOS",
-    "description": "Grades show what students know. Orchen shows how they think, a school-governed learning environment where guided work builds a growing picture of every student.",
+    "description": "Orchen is school-governed AI for student learning in grades 6–12, with curriculum-grounded guidance, school-defined settings, and insights for educators.",
     "url": "https://orchen.ai"
   }
   </script>
@@ -2529,6 +2531,53 @@ body.home-page .form-group select:focus { outline: 2px solid #68d9ca; outline-of
       #news-wall .card-source { font-size: 0.69rem; line-height: 1.35; }
       #news-wall .card-headline { font-size: 0.86rem; line-height: 1.3; margin-top: 6px; }
     }
+    /* School-governed entry: let the foreground grow with the copy, rather
+       than clipping the pilot actions on short or narrow viewports. */
+    body.home-page #news-wall {
+      height: auto;
+      min-height: 100svh;
+      padding-bottom: clamp(2rem, 5svh, 4rem);
+      justify-content: flex-start;
+    }
+    body.home-page #news-wall .hero-fg {
+      position: relative;
+      inset: auto;
+      transform: none;
+      width: min(calc(100% - 40px), 1180px);
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0;
+    }
+    body.home-page #news-wall .hero-content {
+      width: 100%;
+      max-width: none;
+      text-align: center;
+      align-items: center;
+    }
+    body.home-page #news-wall .hero-content .hero-h1 {
+      max-width: 100%;
+      font-size: clamp(3.5rem, 8.2vw, 7.2rem);
+      line-height: 1.06;
+      text-wrap: balance;
+      margin: 0 auto;
+    }
+    body.home-page #news-wall .hero-rule {
+      margin: clamp(0.85rem, 2svh, 1.4rem) auto;
+    }
+    body.home-page #news-wall .hero-descriptor {
+      max-width: 740px;
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+      line-height: 1.55;
+      margin: 0 auto clamp(1rem, 2.3svh, 1.65rem);
+    }
+    @media (max-width: 560px) {
+      body.home-page #news-wall .hero-fg { width: calc(100% - 32px); }
+      body.home-page #news-wall .hero-content .hero-h1 {
+        font-size: clamp(3rem, 15vw, 5.1rem);
+        line-height: 1.02;
+      }
+      body.home-page #news-wall .hero-descriptor { font-size: 1rem; }
+    }
   </style>
 </head>
 <body class="site-warm-refresh home-page">
@@ -2657,12 +2706,9 @@ body.home-page .form-group select:focus { outline: 2px solid #68d9ca; outline-of
       <!-- Layer 2: Foreground value proposition -->
       <div class="hero-fg">
         <div class="hero-content">
-          <h1 class="hero-h1">
-            Guided AI for students.<br>
-            <em>Lasting insight for schools.</em>
-          </h1>
+          <h1 class="hero-h1">AI on <em>your school&rsquo;s terms.</em></h1>
           <hr class="hero-rule">
-          <p class="hero-descriptor">Orchen asks students to explain their thinking using your class materials. Teachers, advisors and parents can see where they need help.</p>
+          <p class="hero-descriptor">Give students a guided AI learning environment shaped by your curriculum and school policies. Orchen supports their thinking and gives educators insight into their learning.</p>
           <div class="hero-ctas">
             <a href="#contact" class="hero-cta">Explore the free pilot <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></a>
             <a href="https://app.orchen.ai" class="hero-cta-secondary" target="_blank" rel="noopener">Try the demo</a>
@@ -2683,9 +2729,9 @@ body.home-page .form-group select:focus { outline: 2px solid #68d9ca; outline-of
       <div class="what-is-grid">
         <div class="what-is-copy animate-in">
           <span class="eyebrow">What Orchen Is</span>
-          <h2>A workspace for learning.</h2>
-          <p class="lead">Orchen is a school-governed learning environment where students do their learning: guided sessions grounded in their classes, a Writing Studio, assignments, flashcards, and quizzes built from their own work. As they learn, a growing picture of how each student thinks forms underneath it.</p>
-          <p>Teachers, advisors, and parents see that picture through their own window, at levels the school controls. It compounds over time: what a school learns about a student in October doesn&rsquo;t disappear in June. The context stays, even as classes and teachers change.</p>
+          <h2>A learning environment your school governs.</h2>
+          <p class="lead">Orchen brings guided AI sessions grounded in class materials, a Writing Studio, assignments, flashcards, and quizzes built from students&rsquo; own work into one school-governed workspace.</p>
+          <p>Within Orchen, schools set access and visibility. Teachers see where students need help, while advisors and parents receive learning insights according to the school&rsquo;s settings. Guided questions and independent checks help educators see more than the finished answer.</p>
           <a class="what-is-cta" href="/how-it-works/">See how it works <svg class="ui-icon ui-icon--arrow-right" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/ui-icons.svg#arrow-right"></use></svg></a>
         </div>
         <div class="what-is-visual animate-in">
@@ -2722,7 +2768,7 @@ body.home-page .form-group select:focus { outline: 2px solid #68d9ca; outline-of
         <div class="yes-ai-inner">
           <div class="yes-ai-copy animate-in">
             <span class="eyebrow">What we stand for</span>
-            <h2>Help students work through it.</h2>
+            <h2>Grades show what students know. Orchen shows how they think.</h2>
             <p class="core-belief">Protect the journey from not knowing to understanding.</p>
             <p>A correct answer can still leave a student unable to explain it. Orchen supports the work between receiving an answer and understanding why it makes sense.</p>
           </div>
